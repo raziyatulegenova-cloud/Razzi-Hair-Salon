@@ -3,7 +3,7 @@
 ## 1. Выложите сайт на GitHub Pages
 1. Откройте github.com и войдите в аккаунт.
 2. Нажмите New repository.
-3. Назовите репозиторий `razzi`.
+3. Назовите репозиторий `Razzi-Hair-Salon`.
 4. Выберите Public.
 5. Нажмите Create repository.
 6. Нажмите Add file → Upload files.
@@ -13,7 +13,7 @@
 10. В Branch выберите `main` и папку `/ (root)`.
 11. Нажмите Save.
 12. Подождите минуту.
-13. Откройте ссылку `https://ВАШ-ЛОГИН.github.io/razzi/`.
+13. Откройте ссылку `https://raziyatulegenova-cloud.github.io/Razzi-Hair-Salon/`.
 
 ## 2. Облачная база (Supabase) — уже подключена
 Файл `config.js` в этом архиве уже содержит адрес и ключ проекта razzi. Базу создавать не нужно. Пропустите шаги 2.1–2.13, если используете этот проект.
