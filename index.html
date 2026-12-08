@@ -771,7 +771,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';cl
 const DR=[['home','home','Главная'],['svc','scissors','Услуги'],['mp','user','О мастере'],['shop','bag','Магазин'],['gal','image','Галерея работ'],['rev','star','Отзывы'],['me','gift','Бонусы и профиль'],['about','info','О приложении'],['contact','phone','Связаться с мастером']];
 const TB={c:[['home','home','Главная'],['bot','cal','Запись'],['shop','bag','Магазин'],['me','user','Профиль']],m:[['ord','list','Заказы'],['sch','cal2','График'],['chat','mail','Чат'],['cli','users','Клиенты'],['inb','star','Активность'],['set','sl','Настройки']]};
 const MDR=[['ord','list','Заказы'],['sch','cal2','График'],['chat','mail','Чат'],['cli','users','Клиенты'],['inb','star','Активность'],['arch','gift','Архив'],['set','sl','Настройки'],['about','info','О приложении']];
-function dr(o){$('#dr').classList.toggle('on',!!o);$('#ov').style.display=o?'block':'none';
+function dr0(o){$('#dr').classList.toggle('on',!!o);$('#ov').style.display=o?'block':'none';
  if(o)$('#dr').innerHTML=role=='m'&&mAuth?'<h3>Кабинет мастера</h3>'+lgChips()+MDR.map(([k,i,l])=>`<button onclick="dr(0);go('${k}')">${ico(i,20)}<span>${l}</span>${k=='chat'&&nm()?`<b class="ub">${nm()}</b>`:k=='ord'&&nc()?`<b class="ub">${nc()}</b>`:''}</button>`).join('')+(isApp()?'':`<button onclick="dr(0);inst()">${ico('phone',20)}<span>Установить приложение</span></button>`)+`<button onclick="dr(0);if(confirm('Выйти из кабинета мастера?'))mlo()">${ico('logout',20)}<span>Выйти из кабинета</span></button>`:'<h3>Меню</h3>'+lgChips()+DR.map(([k,i,l])=>`<button onclick="dr(0);setRole('c');go('${k}')">${ico(i,20)}<span>${l}</span>${k=='contact'&&cu()?`<b class="ub">${cu()}</b>`:''}</button>`).join('')+(isApp()?'':`<button onclick="dr(0);inst()">${ico('phone',20)}<span>Установить приложение</span></button>`)+(curU()?`<button onclick="out()">${ico('logout',20)}<span>Выйти</span></button>`:'')}
 function nav(){document.body.className=(role=='m'?'mst':'')+(role=='c'&&cu()?' unr':'');$('#seg').innerHTML=`<button class="${role=='c'?'on':''}" onclick="setRole('c')">Клиент</button><button class="${role=='m'?'on':''}" onclick="setRole('m')">Мастер${nc()+ni()?' 🔔':''}</button>`;
  $('#nav').innerHTML=(role=='m'&&!mAuth?[]:TB[role]).map(([k,i,l])=>{const n=k=='ord'?nc():k=='inb'?nr():k=='chat'?nm():0;return `<button class="${tab==k?'on':''}" onclick="go('${k}')"><span>${ico(i,22)}</span>${l}${n?`<b class="bd">${n}</b>`:''}</button>`}).join('');
@@ -779,7 +779,7 @@ function nav(){document.body.className=(role=='m'?'mst':'')+(role=='c'&&cu()?' u
 function go(k){CT='';if(document.fullscreenElement){try{document.exitFullscreen()}catch(x){}}if(k=='set'&&tab=='set')sub='';if(role=='c'&&(k=='bot')&&!curU()){after=k;k='login';LG={}}
  if(k=='bot'&&(!L.length||pre)){botStart(pre);pre=null}tab=k;if(k!='login'&&k!='mlogin'&&k!='bot')sv('rz_tab',k);nav();R();$('#main').scrollTop=0}
 function setRole(r){role=r;if(r=='m'){tab=mAuth?'ord':'mlogin'}else if(tab.match(/^(ord|sch|cli|inb|set|mlogin)$/))tab='home';sv('rz_role',role);if(tab!='mlogin')sv('rz_tab',tab);nav();R()}
-function R(){bS();if(tab!='set'){sub='';$('#fs').style.display='none'}({home:rHome,svc:rSvc,mp:rMP,gal:rGal,shop:rShop,rev:rRev,me:rMe,about:rAbout,contact:rCon,bot:rBot,login:rLogin,mlogin:rML,ord:rOrd,sch:rSch,cli:rCli,inb:rInb,chat:rChat,arch:rArch,set:rSet})[tab]();if(tab=='set')genR()}
+function R0(){bS();if(tab!='set'){sub='';$('#fs').style.display='none'}({home:rHome,svc:rSvc,mp:rMP,gal:rGal,shop:rShop,rev:rRev,me:rMe,about:rAbout,contact:rCon,bot:rBot,login:rLogin,mlogin:rML,ord:rOrd,sch:rSch,cli:rCli,inb:rInb,chat:rChat,arch:rArch,set:rSet})[tab]();if(tab=='set')genR()}
 const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n),pubs=()=>col('R').filter(r=>r.pub);
 const svcCard=s=>`<div class="sc"><button class="card svc" onclick="pre='${s.id}';go('bot')"><i class="si">${ico(SI[s.id]||s.ic||'scissors',26)}</i><span><b>${esc(s.n)}</b><small>${esc(s.d||'')}${s.d?' · ':''}${dur(s.m)}</small></span><span class="pr">${s.p}</span></button>${s.im&&s.im.length?`<div class="sph">${s.im.map((u,i)=>`<img src="${u}" alt="" onclick="lbo(S.find(x=>x.id=='${s.id}').im,${i})">`).join('')}</div>`:''}</div>`;
 const gim=x=>Array.isArray(x.im)?x.im:(x.im?[x.im]:[]);
@@ -1198,7 +1198,36 @@ async function sadm(){const n=$('#adn').value.trim(),o=$('#ado').value,w=$('#adp
 const mlo=()=>{mAuth=0;sv('rz_ma',null);sv('rz_role','c');sv('rz_tab','home');setRole('c')};
 setInterval(()=>{if(tab=='set'&&mAuth)genR()},1000);
 applyLang();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});if('serviceWorker' in navigator&&navigator.serviceWorker.controller){navigator.serviceWorker.addEventListener('controllerchange',()=>{if(window.__rl)return;window.__rl=1;const t=(document.activeElement||{}).tagName;if(!/INPUT|TEXTAREA|SELECT/.test(t))location.reload()})}
-const start=()=>{if(started)return;started=1;nav();R();sync();rt();setInterval(sync,10000);addEventListener('online',()=>{sync();rt()});try{const q=new URLSearchParams(location.search).get('go');if(q&&['bot','shop','svc','contact','gal','mp'].includes(q)&&role!='m')go(q)}catch(e){}};
+
+/* Навигация: жест «назад» возвращает на предыдущий экран */
+const NV=[];
+const snap=()=>({role,tab,sub:tab=='set'?sub:'',CT:tab=='chat'?CT:''});
+const sameS=(a,b)=>!!a&&!!b&&a.role==b.role&&a.tab==b.tab&&a.sub==b.sub&&a.CT==b.CT;
+const hput=(m,i,s,x)=>{try{history[m]({nv:1,i,...s,...(x||{})},'');NV[i]=s}catch(e){}};
+function R(){R0();hist()}
+function hist(){const h=history.state;if(!h||!h.nv)return;const s=snap();if(sameS(h,s))return;
+ if(h.dr){hput('replaceState',h.i,s);return}
+ if(sameS(NV[h.i-1],s)){history.back();return}
+ if(h.tab=='login'||h.tab=='mlogin'){hput('replaceState',h.i,s);return}
+ NV.length=h.i+1;hput('pushState',h.i+1,s)}
+function dr(o){const on=$('#dr').classList.contains('on');
+ if(o){if(!on){const h=history.state;if(h&&h.nv&&!h.dr){NV.length=h.i+1;hput('pushState',h.i+1,snap(),{dr:1})}}dr0(1)}
+ else{dr0(0);setTimeout(()=>{const h=history.state;if(h&&h.nv&&h.dr)history.back()},0)}}
+function hinit(){const s=snap();
+ if(role=='c'&&tab!='home'&&tab!='login'){hput('replaceState',0,{role:'c',tab:'home',sub:'',CT:''});hput('pushState',1,s)}
+ else hput('replaceState',0,s)}
+addEventListener('popstate',e=>{const s=e.state;if(!s||!s.nv)return;
+ if(!NV[s.i])NV[s.i]={role:s.role,tab:s.tab,sub:s.sub,CT:s.CT};
+ if(!s.dr&&$('#dr').classList.contains('on'))dr0(0);
+ if(sameS(s,snap()))return;
+ role=s.role;tab=s.tab;sub=s.sub||'';CT=s.CT||'';
+ if(role=='m'&&!mAuth)tab='mlogin';
+ if(role=='c'&&/^(ord|sch|cli|inb|set|mlogin)$/.test(tab))tab='home';
+ sv('rz_role',role);if(tab!='login'&&tab!='mlogin'&&tab!='bot')sv('rz_tab',tab);
+ $('#lgp').style.display='none';
+ if(tab=='bot'&&!L.length)botStart();
+ nav();R();$('#main').scrollTop=0});
+const start=()=>{if(started)return;started=1;nav();R();hinit();sync();rt();setInterval(sync,10000);addEventListener('online',()=>{sync();rt()});try{const q=new URLSearchParams(location.search).get('go');if(q&&['bot','shop','svc','contact','gal','mp'].includes(q)&&role!='m')go(q)}catch(e){}};
 Promise.race([dbInit(),new Promise(r=>setTimeout(r,2500))]).then(start);
 
 </script><canvas id="snow" aria-hidden="true"></canvas>
